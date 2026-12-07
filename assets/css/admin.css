@@ -1,0 +1,8 @@
+/** Thrid Party Plugin Styling **/
+.ekit-onboard-unlock-all,
+.ekit-onboard-tut-term--label,
+.ekit-onboard-agree-next,
+.ekit-pro-btn
+{
+    display: none !important;
+}

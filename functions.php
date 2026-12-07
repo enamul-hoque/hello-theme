@@ -15,6 +15,7 @@
  * Custom CSS Support
  * Shortcode: Current Year
  * Shortcode: Page Title
+ * Load custom CSS in WordPress Dashboard
  * Woo: Add To Cart Text Option
  * Elementor Custom Widgets
  * Google Site Verification Meta Tag (Optional)
@@ -118,6 +119,20 @@ function page_title_shortcode() {
     return $title;
 }
 add_shortcode( 'page_title', 'page_title_shortcode' );
+
+
+/**
+ * Load custom CSS in WordPress Dashboard.
+ */
+function child_theme_admin_styles() {
+    wp_enqueue_style(
+        'child-theme-admin',
+        get_stylesheet_directory_uri() . '/assets/css/admin.css',
+        array(),
+        wp_get_theme()->get('Version')
+    );
+}
+add_action('admin_enqueue_scripts', 'child_theme_admin_styles');
 
 
 /** Woo: Add To Cart Text Option */
